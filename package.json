@@ -1,0 +1,47 @@
+{
+  "name": "student-management-api",
+  "version": "1.0.0",
+  "description": "Student Management System REST API — JWT authentication, role-based authorization (admin / student), full CRUD plus search, filtering and sorting. Built with Node.js, Express and MongoDB.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "dev:memory": "node scripts/dev-memory.js",
+    "seed": "node seed.js",
+    "test": "node test-api.js"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "mongoose",
+    "jwt",
+    "bcrypt",
+    "rest-api",
+    "student-management",
+    "authentication",
+    "authorization"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.0.0",
+    "nodemon": "^3.1.4"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "disablePostinstall": "true"
+    }
+  }
+}

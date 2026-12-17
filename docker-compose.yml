@@ -1,0 +1,36 @@
+# One-command local setup: starts MongoDB + the API together.
+#   docker compose up --build            (API on http://localhost:5000)
+#   docker compose exec api npm run seed (load demo accounts & sample data)
+#   docker compose down                  (add -v to also wipe the stored data)
+services:
+  api:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongo:27017/student_management_db
+      # Override on the command line for real deployments:
+      #   JWT_SECRET=your_long_random_secret docker compose up --build
+      - JWT_SECRET=${JWT_SECRET:-local-dev-secret-change-me-0123456789abcdef}
+      - JWT_EXPIRES_IN=1d
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  mongo-data:
